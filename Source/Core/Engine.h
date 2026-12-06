@@ -115,7 +115,7 @@ public:
         fbuf.assign ((size_t) kFeat, FFT::cd (0, 0));
         hann.resize ((size_t) kFeat);
         for (int i = 0; i < kFeat; ++i)
-            hann[(size_t) i] = 0.5 * (1.0 - std::cos (2.0 * M_PI * i / (kFeat - 1)));
+            hann[(size_t) i] = 0.5 * (1.0 - std::cos (2.0 * kPi * i / (kFeat - 1)));
         ring.assign ((size_t) win, 0.f);
         wbuf.assign ((size_t) win, 0.f);
         pend.clear();

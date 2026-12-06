@@ -17,7 +17,7 @@ static std::vector<float> tone (double f, double dur, double amp = 0.2)
     for (size_t i = 0; i < v.size(); ++i)
     {
         double t = i / SR, s = 0;
-        for (int k = 1; k <= 3; ++k) s += std::sin (2 * M_PI * f * k * t) / k;
+        for (int k = 1; k <= 3; ++k) s += std::sin (2 * voca::kPi * f * k * t) / k;
         v[i] = (float) (amp * s);
     }
     return v;

@@ -1,0 +1,39 @@
+name: Build VocaMIDI
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run DSP tests (Linux-style quick check)
+        if: runner.os == 'macOS'
+        run: |
+          clang++ -std=c++17 -O2 -I Source/Core tests/core_test.cpp -o core_test
+          ./core_test
+
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Upload VST3
+        uses: actions/upload-artifact@v4
+        with:
+          name: VocaMIDI-${{ runner.os }}-VST3
+          path: build/VocaMIDI_artefacts/Release/VST3/
+
+      - name: Upload Standalone
+        uses: actions/upload-artifact@v4
+        with:
+          name: VocaMIDI-${{ runner.os }}-Standalone
+          path: build/VocaMIDI_artefacts/Release/Standalone/

@@ -10,9 +10,9 @@ static StringArray toStringArray (const std::vector<const char*>& v)
     return a;
 }
 
-ParameterLayout VocaProcessor::createLayout()
+juce::AudioProcessorValueTreeState::ParameterLayout VocaProcessor::createLayout()
 {
-    ParameterLayout L;
+    juce::AudioProcessorValueTreeState::ParameterLayout L;
     auto pid = [] (const char* id) { return ParameterID { id, 1 }; };
     auto choice = [&] (const char* id, const char* name, StringArray items, int def)
     { L.add (std::make_unique<AudioParameterChoice> (pid (id), name, items, def)); };

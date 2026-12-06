@@ -7,6 +7,8 @@
 
 namespace voca
 {
+constexpr double kPi = 3.14159265358979323846;
+
 class FFT
 {
 public:
@@ -17,7 +19,7 @@ public:
         N = n;
         tw.resize ((size_t) n / 2);
         for (int k = 0; k < n / 2; ++k)
-            tw[(size_t) k] = std::polar (1.0, -2.0 * M_PI * k / n);
+            tw[(size_t) k] = std::polar (1.0, -2.0 * kPi * k / n);
     }
 
     int size() const { return N; }
